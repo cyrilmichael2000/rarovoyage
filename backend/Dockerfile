@@ -3,5 +3,5 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY . .
-EXPOSE 4000
+EXPOSE 5000
 CMD ["npm", "start"]
