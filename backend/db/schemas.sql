@@ -18,3 +18,11 @@ INSERT INTO places (name, description, location, region, category, price_range, 
   ('Aldeia de Monsanto', 'Village built between giant granite boulders.', 'Idanha-a-Nova', 'Centro', 'village', 'free', 4.7),
   ('Castelo Marvão', 'Medieval village at 862m, views over Spain and Portugal.', 'Marvão', 'Alentejo', 'castle', 'low', 4.7)
 ON CONFLICT DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS users (
+  id            SERIAL PRIMARY KEY,
+  name          VARCHAR(100) NOT NULL,
+  email         VARCHAR(255) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at    TIMESTAMP DEFAULT NOW()
+);

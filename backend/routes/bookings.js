@@ -1,0 +1,66 @@
+const express = require('express')
+const router = express.Router()
+const pool = require('../db')
+const auth = require('../middleware/auth')
+
+// GET my bookings
+router.get('/', auth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT b.*, p.name as place_name, p.location, p.region, p.category
+       FROM bookings b
+       JOIN places p ON b.place_id = p.id
+       WHERE b.user_id = $1
+       ORDER BY b.created_at DESC`,
+      [req.userId]
+    )
+    res.json({ data: result.rows })
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
+})
+
+// POST create booking
+router.post('/', auth, async (req, res) => {
+  try {
+    const { place_id, date, people } = req.body
+
+    if (!place_id || !date || !people) {
+      return res.status(400).json({ error: 'place_id, date and people are required' })
+    }
+
+    const result = await pool.query(
+      'INSERT INTO bookings (user_id, place_id, date, people) VALUES ($1, $2, $3, $4) RETURNING *',
+      [req.userId, place_id, date, people]
+    )
+
+    res.status(201).json({ data: result.rows[0] })
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
+})
+
+// PATCH cancel booking
+router.patch('/:id/cancel', auth, async (req, res) => {
+  try {
+    // Make sure the booking belongs to this user
+    const check = await pool.query(
+      'SELECT id FROM bookings WHERE id = $1 AND user_id = $2',
+      [req.params.id, req.userId]
+    )
+    if (check.rows.length === 0) {
+      return res.status(404).json({ error: 'Booking not found' })
+    }
+
+    const result = await pool.query(
+      'UPDATE bookings SET status = $1 WHERE id = $2 RETURNING *',
+      ['cancelled', req.params.id]
+    )
+
+    res.json({ data: result.rows[0] })
+  } catch (err) {
+    res.status(500).json({ error: err.message })
+  }
+})
+
+module.exports = router
