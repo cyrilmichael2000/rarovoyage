@@ -6,6 +6,9 @@ import PlaceDetail from './pages/PlaceDetail'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Bookings from './pages/Bookings'
+import Admin from './pages/Admin'
+
+
 
 export default function App() {
   return (
@@ -18,6 +21,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/bookings" element={<Bookings />} />
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </>
   )

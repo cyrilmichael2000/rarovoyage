@@ -15,4 +15,8 @@ export const register = (data) => api.post('/auth/register', data)
 export const getBookings = () => api.get('/bookings')
 export const createBooking = (data) => api.post('/bookings', data)
 export const cancelBooking = (id) => api.patch(`/bookings/${id}/cancel`)
+export const adminGetPlaces = () => api.get('/admin/places')
+export const adminAddPlace = (data) => api.post('/admin/places', data)
+export const adminDeletePlace = (id) => api.delete(`/admin/places/${id}`)
+export const adminUpdatePlace = (id, data) => api.patch(`/admin/places/${id}`, data)
 export default api

@@ -8,6 +8,7 @@ const healthRouter = require('./routes/health')
 const placesRouter = require('./routes/places')
 const authRouter = require('./routes/auth')
 const bookingsRouter = require('./routes/bookings')
+const adminRouter = require('./routes/admin')
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -34,6 +35,9 @@ app.use('/api/auth', authRouter)
 
 app.use('/api/bookings', bookingsRouter)
 
+app.use('/api/admin', adminRouter)
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
 })
+

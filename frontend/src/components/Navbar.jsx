@@ -30,6 +30,9 @@ export default function Navbar() {
             <span style={{ color:'#888', fontSize:'0.8rem' }}>{user.name.split(' ')[0]}</span>
             <Link to="/explore" style={{ color:'#888', textDecoration:'none', fontSize:'0.82rem' }}>Explore</Link>
             <Link to="/bookings" style={{ color:'#888', textDecoration:'none', fontSize:'0.8rem' }}>Bookings</Link>
+            {user.role === 'admin' && (
+              <Link to="/admin" style={{ color:'#888', textDecoration:'none', fontSize:'0.8rem' }}>Admin</Link>
+            )}
             <button onClick={logout} style={{ background:'none', border:'none', color:'#888', cursor:'pointer', fontSize:'0.8rem', padding:0 }}>Logout</button>
           </>
         ) : (

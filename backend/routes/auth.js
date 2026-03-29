@@ -35,7 +35,7 @@ router.post('/register', async (req, res) => {
       { expiresIn: '7d' }
     )
 
-    res.status(201).json({ user: result.rows[0], token })
+    res.status(201).json({ user: { ...result.rows[0], role: 'user' }, token })
   } catch (err) {
     res.status(500).json({ error: err.message })
   }
@@ -66,7 +66,7 @@ router.post('/login', async (req, res) => {
     )
 
     res.json({
-      user: { id: user.id, name: user.name, email: user.email },
+      user: { id: user.id, name: user.name, email: user.email, role: user.role },
       token
     })
   } catch (err) {
