@@ -7,7 +7,10 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Bookings from './pages/Bookings'
 import Admin from './pages/Admin'
+import Notifications from './components/Notifications'
 
+// inside return, after <Navbar />:
+<Notifications />
 
 
 export default function App() {

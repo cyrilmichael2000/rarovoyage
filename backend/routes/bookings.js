@@ -2,6 +2,7 @@ const express = require('express')
 const router = express.Router()
 const pool = require('../db')
 const auth = require('../middleware/auth')
+const http = require('http')
 
 // GET my bookings
 router.get('/', auth, async (req, res) => {
@@ -33,6 +34,18 @@ router.post('/', auth, async (req, res) => {
       'INSERT INTO bookings (user_id, place_id, date, people) VALUES ($1, $2, $3, $4) RETURNING *',
       [req.userId, place_id, date, people]
     )
+// Notify realtime service
+const place = await pool.query('SELECT name, region FROM places WHERE id = $1', [place_id])
+if (place.rows.length > 0) {
+  fetch(`http://realtime:5001/notify/booking`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      place_name: place.rows[0].name,
+      region: place.rows[0].region
+    })
+  }).catch(err => console.error('Realtime notify error:', err))
+}
 
     res.status(201).json({ data: result.rows[0] })
   } catch (err) {
