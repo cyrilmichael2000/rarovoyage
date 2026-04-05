@@ -7,15 +7,24 @@ const http = require('http')
 // GET my bookings
 router.get('/', auth, async (req, res) => {
   try {
-    const result = await pool.query(
-      `SELECT b.*, p.name as place_name, p.location, p.region, p.category
-       FROM bookings b
-       JOIN places p ON b.place_id = p.id
-       WHERE b.user_id = $1
-       ORDER BY b.created_at DESC`,
-      [req.userId]
-    )
-    res.json({ data: result.rows })
+    const userResult = await pool.query('SELECT role FROM users WHERE id = $1', [req.userId])
+    const isAdmin = userResult.rows[0]?.role === 'admin'
+
+    const query = isAdmin
+      ? `SELECT b.*, p.name as place_name, p.location, p.region, p.category,
+               u.name as user_name, u.email as user_email
+         FROM bookings b
+         JOIN places p ON b.place_id = p.id
+         JOIN users u ON b.user_id = u.id
+         ORDER BY b.created_at DESC`
+      : `SELECT b.*, p.name as place_name, p.location, p.region, p.category
+         FROM bookings b
+         JOIN places p ON b.place_id = p.id
+         WHERE b.user_id = $1
+         ORDER BY b.created_at DESC`
+
+    const result = await pool.query(query, isAdmin ? [] : [req.userId])
+    res.json({ data: result.rows, isAdmin })
   } catch (err) {
     res.status(500).json({ error: err.message })
   }

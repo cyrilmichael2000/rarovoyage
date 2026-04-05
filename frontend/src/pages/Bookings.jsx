@@ -23,10 +23,11 @@ export default function Bookings() {
   }
 
   const handleWhatsApp = (booking) => {
-    const msg = `Hello! I'd like to confirm my booking for *${booking.place_name}* in ${booking.location}. Date: ${booking.date.slice(0,10)}, People: ${booking.people}. Booking ID: #${booking.id}`
-    const url = `https://wa.me/?text=${encodeURIComponent(msg)}`
-    window.open(url, '_blank')
-  }
+  const phone = '351913731363' // replace with your number e.g. 351912345678
+  const msg = `Hello! I'd like to confirm my booking for *${booking.place_name}* in ${booking.location}. Date: ${booking.date.slice(0,10)}, People: ${booking.people}. Booking ID: #${booking.id}`
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+  window.open(url, '_blank')
+}
 
   const statusColor = (status) => {
     if (status === 'cancelled') return '#e88'
@@ -54,6 +55,7 @@ export default function Bookings() {
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:12 }}>
                   <div>
                     <div style={{ fontFamily:'Georgia, serif', fontSize:'1.2rem', marginBottom:4 }}>{b.place_name}</div>
+                    {b.user_name && <div style={{ fontSize:'0.8rem', color:'#c8a96e', marginBottom:4 }}>Booked by: {b.user_name} ({b.user_email})</div>}
                     <div style={{ fontSize:'0.85rem', color:'#888' }}>{b.region} · {b.location}</div>
                   </div>
                   <span style={{ fontSize:'0.8rem', padding:'4px 12px', borderRadius:100, border:`1px solid ${statusColor(b.status)}`, color:statusColor(b.status) }}>

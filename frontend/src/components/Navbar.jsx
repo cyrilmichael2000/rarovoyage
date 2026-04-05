@@ -6,9 +6,15 @@ export default function Navbar() {
   const navigate = useNavigate()
 
   useEffect(() => {
+  const updateUser = () => {
     const stored = localStorage.getItem('user')
     if (stored) setUser(JSON.parse(stored))
-  }, [])
+    else setUser(null)
+  }
+  updateUser()
+  window.addEventListener('storage', updateUser)
+  return () => window.removeEventListener('storage', updateUser)
+}, [])
 
   const logout = () => {
     localStorage.removeItem('token')

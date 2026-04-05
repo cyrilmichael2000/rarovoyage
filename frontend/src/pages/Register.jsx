@@ -16,7 +16,8 @@ export default function Register() {
       const res = await register(form)
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
-      navigate('/')
+      window.dispatchEvent(new Event('storage'))
+      window.location.href = '/'
     } catch (err) {
       setError(err.response?.data?.error || 'Registration failed')
     } finally {
