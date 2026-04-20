@@ -41,6 +41,7 @@ services:
   backend:
     build: ./backend
     container_name: rv_backend
+    # Services find each other via service name - Docker internal DNS resolves 'redis' and 'postgres' automatically
     environment:
       PORT: 5000
       DB_HOST: postgres
